@@ -14,7 +14,7 @@ The state lives outside the project, in one folder per repo under `~/.fdd/`. Get
 bash <this skill's folder>/scripts/statusline.sh --path
 ```
 
-If the file exists, show the goal and the current objective, and ask whether to continue or start a new goal. To continue, skip to step 4. To start a new goal, first rename the old file to `<YYYY-MM-DD-HHMM>-goal.md` in the same folder.
+If the file exists, tell the user where things stand (see "Status note" below), and ask whether to continue or start a new goal. To continue, skip to step 4. To start a new goal, first rename the old file to `<YYYY-MM-DD-HHMM>-goal.md` in the same folder. If the new goal belongs to the same spec, carry the status note over.
 
 ## 2. Find the spec
 
@@ -22,6 +22,13 @@ Use the spec the user points to. Otherwise, read `docs/agents/issue-tracker.md` 
 
 - **There is a spec:** read it, and read the code it touches.
 - **There is no spec:** stop here. Tell the user to run `fdd-plan`, turn the plan into a spec, and come back.
+
+If the spec has tickets, read the open ones and point out, one line each:
+
+- **Needs you:** tickets with steps only the user can do, such as creating an account, adding a secret or approving something.
+- **Looks large:** tickets that will probably not fit in one sitting.
+
+Then suggest one session for the whole spec, or one session per ticket. Judge by how much the tickets need the user and how large they are, not by how many there are. The user decides. If no ticket needs the user or looks large, say so in one line, suggest a single session and move on.
 
 ## 3. Goal and objectives
 
@@ -46,6 +53,12 @@ Spec: <link or path>
 
 - [ ] <objective>
 - [ ] <objective>
+
+## Status · <YYYY-MM-DD HH:MM>
+Done: <what is finished>
+In progress: <what is half done, and what each part is doing>
+Left: <what is missing, and any step waiting for the user>
+Next: <the first thing to do on return>
 ```
 
 The current objective is always the first one without a tick.
@@ -80,3 +93,11 @@ An objective closes only when all three are true, in this order:
 Never tick an objective on your own judgement. If one of the three is missing, say which one.
 
 Then change its `[ ]` to `[x]` in the state file, and name the next objective. Ask whether to go on or stop here; the state is saved either way. When every objective is ticked, ask the user whether the goal is met.
+
+## Status note
+
+The status note at the end of the state file covers the whole spec, so the user can come back days later and know where they are. Keep it to one or two lines per field, and replace it instead of adding to it.
+
+Update it when an objective or a ticket closes, when the work stops to wait for the user, and when the user says they are leaving. Do not wait for the end of the session, because it may never be announced.
+
+When the user asks where things stand, read the note together with the current state of the tickets. Answer with what is done, what is in progress, what is left and the next step. If the two disagree, trust the tickets, say what differs and correct the note.
