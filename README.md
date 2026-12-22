@@ -39,8 +39,8 @@ npx skills add Piwero/skills
 ### Suggested flow
 
 1. `fdd-plan` to make the decisions.
-2. Your spec skill of choice (for example `to-spec` from [mattpocock/skills](https://github.com/mattpocock/skills)).
-3. `fdd-start` at the start of each session, to pick one goal from the spec and work through its objectives.
+2. Your spec skills of choice (for example `to-spec` and `to-tickets` from [mattpocock/skills](https://github.com/mattpocock/skills)).
+3. `fdd-start` at the start of each session, to pick one goal from the spec and work through its objectives, with your implementation skill of choice (for example `implement-spec`).
 4. `fdd-reflect` before you close each objective.
 
 ## Licence
